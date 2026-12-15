@@ -601,7 +601,7 @@ const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{const o=b.textConte
 
 /* form */
 /* Tampal URL aplikasi web Apps Script di sini. Kosong = mod demo. */
-const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxgCFcHL2eHqXcNM1Ciu5g1waEfWM_sO_3WLfCZFUDxNl8YVhBISVTyKrzsVQHhWTjgeQ/exec';
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwM951Cx2pUo2m6euIn-ORZdhaB8gmcnpnfg8-7LSfbHcVWIu6OG0LxaFQJNyTnzp2rxQ/exec';
 const form=$('#form'),err=$('#err'),file=$('#bukti'),drop=$('#drop'),dropt=$('#dropt');let ref='';
 file.addEventListener('change',()=>{const f=file.files[0];dropt.innerHTML=f?`<b>${esc(f.name)}</b><br>${(f.size/1048576).toFixed(2)} MB`:'<b>Pilih fail</b> atau seret ke sini'});
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,()=>drop.classList.add('ov')));
