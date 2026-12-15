@@ -646,7 +646,7 @@ form.addEventListener('submit',e=>{
   const rd=new FileReader();
   rd.onload=()=>fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({ref,nama:v('nama'),sekolah:v('sekolah'),emel:v('emel'),fail:f.name,jenis:f.type,data:String(rd.result).split(',')[1]})})
     .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||'gagal');showRc();form.reset();dropt.innerHTML='<b>Pilih fail</b> atau seret ke sini<br>JPG, PNG atau PDF, maksimum 5 MB'})
-    .catch(()=>{err.textContent='Tempahan gagal dihantar. Sila cuba lagi atau hubungi penulis.'})
+    .catch(e=>{err.textContent='Tempahan gagal dihantar ('+((e&&e.message)||'ralat tidak diketahui')+'). Sila cuba lagi atau hubungi penulis.'})
     .finally(()=>{btn.disabled=false;btn.innerHTML='Hantar tempahan <span class="a">→</span>'});
   rd.onerror=()=>{err.textContent='Fail tidak dapat dibaca.';btn.disabled=false;btn.innerHTML='Hantar tempahan <span class="a">→</span>'};
   rd.readAsDataURL(f);
