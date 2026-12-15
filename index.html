@@ -246,6 +246,13 @@ form .s{font:500 15px var(--d);color:var(--mute);margin-bottom:20px}
 .drop:hover,.drop.ov{border-color:var(--red);background:#FFF5F5}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:2}
 .drop b{color:var(--red)}
+.drop.ok{border-style:solid;border-color:#2E8B57;background:#F1FAF4;color:var(--ink)}.drop.ok b{color:#1E6B40}
+.fl .h{display:block;font:500 13px var(--d);color:var(--mute);margin-top:6px}
+.fl input::placeholder{color:#A8A396}
+.fl.bad input[type=text],.fl.bad input[type=email]{border-color:var(--red2);box-shadow:0 0 0 3px #C0392B1f}.fl.bad .drop{border-color:var(--red2);background:#FFF5F5}
+.ck.bad span{color:var(--red2)}
+.fstep{display:inline-block;font:800 12px var(--d);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+form .btn[disabled]{opacity:.7;cursor:progress;transform:none}
 .ck{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.45 var(--d);color:var(--mute);margin:6px 0 20px}
 .ck input{width:22px;height:22px;flex:none;accent-color:var(--red);margin-top:1px}
 form .btn{width:100%}
@@ -485,12 +492,13 @@ footer b{color:#fff}
       <div class="bank" style="display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px;align-items:center"><div><b>Butiran bayaran</b><br>Bank: GX Bank Berhad<br>No. akaun: <span>8888-00632974-2</span><br>Nama: Zefry Hanif Bin Burham@Borhan</div><button type="button" class="qrb" id="qrb" aria-label="Besarkan kod QR DuitNow"><img src="img/qr-duitnow.png" alt="Kod QR DuitNow (Malaysia National QR) untuk bayaran kepada Zefry Hanif Bin Burham@Borhan" style="width:100%;border-radius:12px;background:#fff;display:block"><span>Tekan untuk besarkan</span></button></div>
     </div>
     <form id="form" novalidate>
+      <span class="fstep">Langkah 2 daripada 3</span>
       <h3>Borang tempahan</h3>
-      <p class="s">Semua ruangan wajib diisi.</p>
-      <div class="fl"><label for="nama">Nama penuh</label><input type="text" id="nama" autocomplete="name" required></div>
-      <div class="fl"><label for="sekolah">Sekolah</label><input type="text" id="sekolah" autocomplete="organization" required></div>
-      <div class="fl"><label for="emel">Emel</label><input type="email" id="emel" autocomplete="email" required></div>
-      <div class="fl"><label for="bukti">Bukti pembayaran</label><div class="drop" id="drop"><input type="file" id="bukti" accept="image/*,application/pdf" required><span id="dropt"><b>Pilih fail</b> atau seret ke sini<br>JPG, PNG atau PDF, maksimum 5 MB</span></div></div>
+      <p class="s">Isi selepas membuat bayaran RM23. Semua ruangan wajib diisi.</p>
+      <div class="fl"><label for="nama">Nama penuh</label><input type="text" id="nama" autocomplete="name" placeholder="Contoh: Nur Aisyah binti Ahmad" required></div>
+      <div class="fl"><label for="sekolah">Sekolah</label><input type="text" id="sekolah" autocomplete="organization" placeholder="Nama sekolah dan daerah" required></div>
+      <div class="fl"><label for="emel">Emel</label><input type="email" id="emel" autocomplete="email" inputmode="email" placeholder="nama@contoh.com" required><span class="h">E-buku dan resit dihantar ke emel ini. Semak ejaan sebelum hantar.</span></div>
+      <div class="fl"><label for="failbukti">Bukti pembayaran</label><div class="drop" id="drop"><input type="file" id="failbukti" accept="image/*,application/pdf" required><span id="dropt"><b>Pilih fail</b> atau seret ke sini<br>Tangkap layar atau resit: JPG, PNG atau PDF, maksimum 5 MB</span></div></div>
       <label class="ck"><input type="checkbox" id="pdpa" required><span>Saya bersetuju maklumat ini digunakan untuk memproses tempahan dan menghantar resit sahaja, selaras dengan Akta Perlindungan Data Peribadi 2010.</span></label>
       <button class="btn r" type="submit">Hantar tempahan <span class="a">→</span></button>
       <div class="err" id="err" role="alert"></div>
@@ -621,18 +629,23 @@ const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{const o=b.textConte
 /* form */
 /* Tampal URL aplikasi web Apps Script di sini. Kosong = mod demo. */
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwM951Cx2pUo2m6euIn-ORZdhaB8gmcnpnfg8-7LSfbHcVWIu6OG0LxaFQJNyTnzp2rxQ/exec';
-const form=$('#form'),err=$('#err'),file=$('#bukti'),drop=$('#drop'),dropt=$('#dropt');let ref='';
-file.addEventListener('change',()=>{const f=file.files[0];dropt.innerHTML=f?`<b>${esc(f.name)}</b><br>${(f.size/1048576).toFixed(2)} MB`:'<b>Pilih fail</b> atau seret ke sini'});
+const form=$('#form'),err=$('#err'),file=$('#failbukti'),drop=$('#drop'),dropt=$('#dropt');let ref='';
+const DROP0='<b>Pilih fail</b> atau seret ke sini<br>Tangkap layar atau resit: JPG, PNG atau PDF, maksimum 5 MB';
+const bad=(el,m)=>{const w=el.closest('.fl')||el.closest('.ck');if(w)w.classList.add('bad');err.textContent=m;try{el.focus({preventScroll:true})}catch(_){}(w||el).scrollIntoView({behavior:'smooth',block:'center'});return false};
+['input','change'].forEach(t=>form.addEventListener(t,e=>{const w=e.target.closest('.fl,.ck');if(w)w.classList.remove('bad')}));
+file.addEventListener('change',()=>{const f=file.files[0];drop.classList.toggle('ok',!!f);dropt.innerHTML=f?`<b>✓ ${esc(f.name)}</b><br>${(f.size/1048576).toFixed(2)} MB · tekan untuk tukar fail`:DROP0});
 drop.addEventListener('click',e=>{if(e.target!==file)file.click()});
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,()=>drop.classList.add('ov')));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('ov')));
 form.addEventListener('submit',e=>{
-  e.preventDefault();err.textContent='';const v=id=>$('#'+id).value.trim();
-  if(!v('nama')||!v('sekolah'))return err.textContent='Sila isi nama dan sekolah.';
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('emel')))return err.textContent='Sila semak alamat emel.';
-  const f=file.files[0];if(!f)return err.textContent='Sila muat naik bukti pembayaran.';
-  if(f.size>5242880)return err.textContent='Fail melebihi 5 MB.';
-  if(!$('#pdpa').checked)return err.textContent='Sila tandakan persetujuan.';
+  e.preventDefault();err.textContent='';form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));const v=id=>$('#'+id).value.trim();
+  if(!v('nama'))return bad($('#nama'),'Sila isi nama penuh.');
+  if(!v('sekolah'))return bad($('#sekolah'),'Sila isi nama sekolah.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('emel')))return bad($('#emel'),'Sila semak alamat emel.');
+  const f=file.files[0];if(!f)return bad(file,'Sila muat naik bukti pembayaran.');
+  if(!/^image\/|\/pdf$/.test(f.type)&&!/\.(jpe?g|png|heic|webp|pdf)$/i.test(f.name))return bad(file,'Fail mesti gambar atau PDF.');
+  if(f.size>5242880)return bad(file,'Fail melebihi 5 MB. Sila guna tangkap layar yang lebih kecil.');
+  if(!$('#pdpa').checked)return bad($('#pdpa'),'Sila tandakan persetujuan.');
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   ref=`DI-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;
   const showRc=()=>{
@@ -642,10 +655,10 @@ form.addEventListener('submit',e=>{
     if(G)gsap.from('#rc .stamp',{scale:2.2,autoAlpha:0,duration:.5,delay:.25,ease:'back.out(2.5)'});
   };
   if(!SCRIPT_URL){showRc();return}
-  const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Menghantar...';
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Menghantar... jangan tutup halaman';
   const rd=new FileReader();
   rd.onload=()=>fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({ref,nama:v('nama'),sekolah:v('sekolah'),emel:v('emel'),fail:f.name,jenis:f.type,data:String(rd.result).split(',')[1]})})
-    .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||'gagal');showRc();form.reset();dropt.innerHTML='<b>Pilih fail</b> atau seret ke sini<br>JPG, PNG atau PDF, maksimum 5 MB'})
+    .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||'gagal');showRc();form.reset();drop.classList.remove('ok');dropt.innerHTML=DROP0})
     .catch(e=>{err.textContent='Tempahan gagal dihantar ('+((e&&e.message)||'ralat tidak diketahui')+'). Sila cuba lagi atau hubungi penulis.'})
     .finally(()=>{btn.disabled=false;btn.innerHTML='Hantar tempahan <span class="a">→</span>'});
   rd.onerror=()=>{err.textContent='Fail tidak dapat dibaca.';btn.disabled=false;btn.innerHTML='Hantar tempahan <span class="a">→</span>'};
