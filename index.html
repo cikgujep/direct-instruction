@@ -227,7 +227,7 @@ form .s{font:500 15px var(--d);color:var(--mute);margin-bottom:20px}
 .fl input:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #1F2B5B22}
 .drop{border:2px dashed #B9B4A8;border-radius:14px;padding:20px;text-align:center;font:500 15px var(--d);color:var(--mute);background:#fff;position:relative;transition:border-color .2s,background .2s}
 .drop:hover,.drop.ov{border-color:var(--red);background:#FFF5F5}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:2}
 .drop b{color:var(--red)}
 .ck{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.45 var(--d);color:var(--mute);margin:6px 0 20px}
 .ck input{width:22px;height:22px;flex:none;accent-color:var(--red);margin-top:1px}
@@ -604,6 +604,7 @@ const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{const o=b.textConte
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwM951Cx2pUo2m6euIn-ORZdhaB8gmcnpnfg8-7LSfbHcVWIu6OG0LxaFQJNyTnzp2rxQ/exec';
 const form=$('#form'),err=$('#err'),file=$('#bukti'),drop=$('#drop'),dropt=$('#dropt');let ref='';
 file.addEventListener('change',()=>{const f=file.files[0];dropt.innerHTML=f?`<b>${esc(f.name)}</b><br>${(f.size/1048576).toFixed(2)} MB`:'<b>Pilih fail</b> atau seret ke sini'});
+drop.addEventListener('click',e=>{if(e.target!==file)file.click()});
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,()=>drop.classList.add('ov')));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('ov')));
 form.addEventListener('submit',e=>{
