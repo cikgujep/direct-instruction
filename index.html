@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Direct Instruction v2</title>
+<meta name="claude:search" content="Laman jualan e-buku panduan Pengajaran Eksplisit (Direct Instruction) untuk guru Matematik Tambahan Tingkatan 4 dan 5. Animasi pembuka kertas dilipat menjadi titik merah dan tangga blok I Do, We Do, You Do; demonstrasi skrol satu pelajaran logaritma; empat rancangan pengajaran dengan gambar origami; pratonton halaman, sampel percuma dan borang tempahan dengan bukti bayaran. Gaya biru tua dan merah.">
+<meta name="description" content="Panduan Pengajaran Eksplisit untuk guru Matematik Tambahan Tingkatan 4 dan 5. E-buku PDF 93 halaman, RM23.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#1F2B5B;--navy2:#2A3870;--deep:#141C40;--red:#D9434F;--red2:#B8323D;--pink:#F3A1A8;--paper:#F6F4EF;--white:#fff;--ink:#16193A;--mute:#5A607E;--line:#DEDAD0;--lav:#8089B6;--d:"Archivo",system-ui,sans-serif;--b:"Newsreader",Georgia,serif;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.7 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--d);margin:0;line-height:1.04;letter-spacing:-.03em;font-stretch:110%}
+h2{font-size:clamp(34px,4.8vw,60px);font-weight:850;color:var(--navy)}
+p{margin:0 0 1em}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:#fff;padding:10px 14px;font:600 15px var(--d)}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:0 28px;border-radius:999px;font:700 16px/1 var(--d);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s var(--e),background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-3px)}
+.btn.r{background:var(--red);color:#fff}.btn.r:hover{background:var(--red2)}
+.btn.o{border-color:currentColor;background:none}
+.btn .a{transition:transform .25s var(--e)}.btn:hover .a{transform:translateX(4px)}
+.lbl{font:700 15px var(--d);color:var(--red);margin-bottom:16px;display:block}
+.sec{padding:clamp(80px,10vw,130px) 0}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s,box-shadow .3s,color .3s;color:#fff}
+nav.d{background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+nav.s{background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);color:var(--navy)}
+nav .w{display:flex;align-items:center;gap:24px;height:70px}
+.logo{font:850 18px var(--d);font-stretch:115%;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{width:12px;height:12px;border-radius:50%;background:var(--red)}
+.logo{white-space:nowrap}
+@media(max-width:480px){.logo{font-size:15px;gap:8px}.logo b{width:10px;height:10px}}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;font:600 15px var(--d)}
+nav ul a{text-decoration:none;opacity:.75}nav ul a:hover{opacity:1}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;min-height:100svh;position:relative;overflow:hidden;display:grid;align-items:center;padding:110px 0 60px}
+.hero::before,.hero::after{content:"";position:absolute;background:#ffffff08;pointer-events:none}
+.hero::before{right:-10%;top:-20%;width:60%;height:90%;transform:skewX(-28deg)}
+.hero::after{left:-10%;bottom:-30%;width:55%;height:70%;transform:skewX(32deg);background:#0000001a}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,60px);align-items:end}
+.kick{font:700 14px var(--d);color:var(--pink);display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.kick::before{content:"";width:48px;height:3px;background:var(--red)}
+.pre{font:800 clamp(24px,2.6vw,34px)/1 var(--d);color:var(--red);letter-spacing:-.01em;margin-bottom:10px}
+h1{font-size:clamp(46px,7vw,108px);white-space:nowrap;font-weight:900;font-stretch:104%;line-height:.92;letter-spacing:-.045em}
+h1 .l{display:block;overflow:hidden;padding:.08em 0 .04em}
+h1 .l>span{display:inline-block}
+.idot{position:relative;display:inline-block}
+.idot i{position:absolute;left:50%;top:.02em;width:.2em;height:.2em;margin-left:-.1em;border-radius:50%;background:var(--red)}
+.sub{font:600 clamp(18px,1.8vw,22px)/1.4 var(--d);color:#B9C0E0;margin:26px 0 30px;max-width:30em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .btn.o{color:#fff}
+.pr{font:600 15px var(--d);color:#B9C0E0;margin-left:4px}.pr b{font:900 30px var(--d);color:#fff;font-stretch:115%;margin-left:4px}
+.stairs{width:100%;max-width:620px;justify-self:end;overflow:visible}
+.stairs text{font-family:var(--d)}
+.hero .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 36px;border-top:1px solid #ffffff26;padding-top:20px;margin-top:20px;font:600 15px var(--d);color:#B9C0E0}
+.hero .meta b{color:#fff;font-weight:800}
+#sheet{position:fixed;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;z-index:80;pointer-events:none;perspective:700px;display:none}
+#sheet .f{position:absolute;inset:0;transform-style:preserve-3d}
+#sheet .fa,#sheet .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:2px}
+#sheet .fa{background:#F6F4EF}
+#sheet .fb{background:var(--red);transform:rotateY(180deg)}
+#sheet svg{position:absolute;inset:0;width:100%;height:100%}
+#skipi{position:fixed;right:20px;bottom:20px;z-index:81;display:none;background:none;border:1px solid #ffffff55;color:#fff;border-radius:99px;padding:0 18px;min-height:44px;font:600 14px var(--d);cursor:pointer}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr}.stairs{justify-self:start;max-width:440px;order:2}.hero{padding-top:100px}}
+
+/* lesson demo */
+.demo{background:var(--paper)}
+.demo .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.demo .hd p{color:#3c4060;font-size:18px;max-width:30em;margin:0}
+.stage{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.rail{list-style:none;margin:0;padding:0;position:relative}
+.rail::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--line)}
+.rail .pg{position:absolute;left:15px;top:16px;width:2px;height:0;background:var(--red)}
+.rail li{position:relative;display:flex;gap:16px;align-items:center;padding:12px 0;font:700 17px var(--d);color:var(--mute);transition:color .3s}
+.rail li i{width:32px;height:32px;border-radius:50%;background:var(--paper);border:2px solid var(--line);flex:none;position:relative;z-index:1;transition:background .3s,border-color .3s,transform .3s var(--e)}
+.rail li small{display:block;font:500 13px var(--d);color:var(--mute)}
+.rail li.on{color:var(--navy)}.rail li.on i{background:var(--red);border-color:var(--red);transform:scale(1.15)}
+.rail li.dn i{background:var(--navy);border-color:var(--navy)}
+.board{background:#fff;border-radius:24px;box-shadow:0 40px 80px -50px #1F2B5B66,0 0 0 1px var(--line);position:relative;overflow:hidden;min-height:560px}
+.board::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#1F2B5B08 1px,transparent 1px),linear-gradient(90deg,#1F2B5B08 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.pan{position:relative;padding:clamp(24px,3.4vw,44px)}
+.pin .pan{position:absolute;inset:0;opacity:0;visibility:hidden}
+.pin .pan.on{opacity:1;visibility:visible}
+.pan+.pan{border-top:1px dashed var(--line)}.pin .pan+.pan{border-top:0}
+.tg{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--d);color:#fff;background:var(--navy);border-radius:99px;padding:7px 14px;margin-bottom:18px}
+.tg.rd{background:var(--red)}
+.pan h3{font-size:clamp(22px,2.4vw,30px);color:var(--navy);margin-bottom:14px;font-weight:800}
+.q{font:italic 500 clamp(17px,1.6vw,20px)/1.5 var(--b);color:#333755;border-left:3px solid var(--red);padding-left:16px;margin:0 0 20px}
+.q b{font-style:normal;font-weight:600;color:var(--navy)}
+.m{font:500 clamp(19px,2vw,24px)/1.5 var(--b);color:var(--ink)}
+.m sub{font-size:.62em}
+.m .ln{display:block;padding:2px 0}
+.m .ok{color:#1F7A4D;font:700 15px var(--d)}
+.m .nt{font:500 14px var(--d);color:var(--mute);margin-left:10px}
+.wbs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:18px 0}
+.wb{aspect-ratio:4/3;white-space:nowrap;border-radius:10px;background:#fff;border:2px solid #C9CDE0;display:grid;place-items:center;font:700 clamp(9px,1vw,13px) var(--b);color:var(--navy);position:relative;box-shadow:0 3px 0 #E4E6EF}
+.wb sub{font-size:.6em}
+.wb.x{color:var(--red);border-color:var(--pink)}
+.wb::after{display:none;content:"";position:absolute;bottom:-12px;left:50%;width:30%;height:6px;margin-left:-15%;background:#C9CDE0;border-radius:0 0 4px 4px}
+.cnt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font:600 16px var(--d);color:var(--mute)}
+.cnt b{flex:none;font:900 clamp(44px,5vw,64px)/1 var(--d);color:var(--navy);font-stretch:118%}
+.meter{position:relative;height:56px;border-radius:12px;background:#EEF0F5;margin:48px 0 12px;overflow:visible}
+.meter .fill{position:absolute;inset:0 auto 0 0;width:87%;border-radius:12px;background:var(--navy);display:flex;align-items:center;padding-left:16px;font:800 18px var(--d);color:#fff}
+.meter .th{position:absolute;left:80%;top:-14px;bottom:-14px;width:3px;background:var(--red)}
+.meter .th span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 13px var(--d);color:var(--red)}
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:22px}
+.fork div{border-radius:14px;padding:16px;font:600 15px/1.45 var(--d);background:#EEF0F5;color:var(--navy)}
+.fork div b{display:block;font-size:17px;margin-bottom:4px}
+.fork .go{background:var(--navy);color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 18px}
+.tiers div{border-radius:14px;padding:16px;background:#EEF0F5;font:500 15px/1.45 var(--d);color:#3c4060}
+.tiers b{display:block;font:800 17px var(--d);color:var(--navy);margin-bottom:6px}
+.tiers div:nth-child(2){background:#DDE1F0}.tiers div:nth-child(3){background:var(--navy);color:#C9CEE6}.tiers div:nth-child(3) b{color:#fff}
+.src{font:500 13px var(--d);color:var(--mute);margin-top:18px}
+@media(max-width:900px){.demo .hd{grid-template-columns:1fr}.stage{grid-template-columns:1fr}.rail{display:flex;gap:6px;overflow-x:auto}.rail::before,.rail .pg{display:none}.rail li{flex:none;padding:6px 12px 6px 6px;border-radius:99px;background:#fff;font-size:14px;gap:8px}.rail li i{width:20px;height:20px}.rail li small{display:none}.board{min-height:640px}.wbs{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.fork,.tiers{grid-template-columns:1fr}}
+
+/* RP horizontal */
+.rps{background:#fff;overflow:hidden}
+.rps .hd{padding:clamp(80px,10vw,120px) 0 40px}
+.rps .hd p{color:#3c4060;max-width:36em;margin-top:18px}
+.track{display:flex;gap:24px;padding:0 max(20px,calc((100vw - 1240px)/2)) clamp(80px,10vw,120px)}
+.rp{flex:none;width:min(1000px,86vw);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--paper);border-radius:28px;overflow:hidden;min-height:520px}
+.rp figure{margin:0;background:#EEEDE9;position:relative;overflow:hidden}
+.rp figure img{width:100%;height:100%;object-fit:cover}
+.rp .n{position:absolute;left:18px;top:18px;width:60px;height:60px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:900 30px/1 var(--d);font-stretch:115%;box-shadow:0 10px 24px -10px #0008}
+.rp .c{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column}
+.rp .t{font:700 14px var(--d);color:var(--red)}
+.rp h3{font-size:clamp(28px,3vw,40px);color:var(--navy);margin:10px 0 16px;font-weight:850}
+.rp dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 14px;margin:0 0 20px;font:500 15px/1.45 var(--d)}
+.rp dt{color:var(--mute)}.rp dd{margin:0;color:var(--ink)}
+.rp .ex{margin-top:auto;background:#fff;border-radius:16px;padding:16px 18px;font:500 15px var(--d);color:var(--mute)}
+.rp .ex .m{font-size:20px;display:block;margin-top:4px;color:var(--navy)}
+@media(max-width:900px){.track{flex-direction:column}.rp{width:100%;grid-template-columns:1fr;min-height:0}.rp figure{aspect-ratio:4/3}}
+
+/* contents */
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--navy);margin-top:40px}
+.toc>div{padding:26px 26px 0 0}
+.toc>div+div{border-left:1px solid var(--line);padding-left:26px}
+.toc h3{font-size:22px;color:var(--navy);margin-bottom:12px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45}
+.toc li span{font:800 13px/1.9 var(--d);color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chips span{font:600 15px var(--d);background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 16px;color:var(--navy)}
+@media(max-width:900px){.toc{grid-template-columns:1fr}.toc>div+div{border-left:0;padding-left:0}}
+
+/* preview */
+.pv{background:var(--deep);color:#fff}
+.pv h2{color:#fff}
+.pv .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.pv .hd p{color:#B9C0E0;margin:0;max-width:24em;font-size:17px}
+.pages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:44px}
+.pages button{all:unset;cursor:zoom-in;display:block;border-radius:6px;transition:transform .4s var(--e)}
+.pages button:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.pages button:hover{transform:translateY(-10px) rotate(-1deg)}
+.pages img{width:100%;border-radius:4px;box-shadow:0 30px 50px -25px #000c}
+.pages span{display:block;font:600 13px/1.35 var(--d);color:#9AA2C8;margin-top:12px}
+@media(max-width:1000px){.pages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:#0B1030ee}
+.lb{position:fixed;inset:0;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:10px;padding:20px}
+.lb figure{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:12px}
+.lb img{max-height:100%;width:auto;max-width:100%;border-radius:4px;object-fit:contain}
+.lb figcaption{font:600 15px var(--d);color:#C9CEE6}
+.lb button{width:56px;height:56px;border-radius:50%;border:2px solid #ffffff44;background:none;color:#fff;font:700 22px var(--d);cursor:pointer}
+.lb button:hover{background:var(--red);border-color:var(--red)}
+.lb .x{position:fixed;top:16px;right:16px}
+@media(max-width:700px){.lb{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.lb .pn{display:flex;justify-content:center;gap:16px;grid-row:2}.lb figure{grid-row:1}}
+
+/* sample */
+.smp{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.smp .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.smp h2{color:#fff}
+.smp p{color:#FFE1E4;font-size:19px;margin:20px 0 28px;max-width:30em}
+.smp .btn{background:#fff;color:var(--red)}
+.smp small{display:block;font:500 14px var(--d);color:#FFD0D4;margin-top:14px}
+.fan{position:relative;height:340px}
+.fan img{position:absolute;width:52%;top:0;left:24%;border-radius:4px;box-shadow:0 30px 50px -20px #0008;transition:transform .6s var(--e)}
+.fan img:nth-child(1){transform:rotate(-10deg) translateX(-38%)}.fan img:nth-child(3){transform:rotate(10deg) translateX(38%)}
+.smp .w:hover .fan img:nth-child(1){transform:rotate(-16deg) translateX(-50%)}.smp .w:hover .fan img:nth-child(3){transform:rotate(16deg) translateX(50%)}
+@media(max-width:900px){.smp .w{grid-template-columns:1fr}.fan{height:240px;order:-1}}
+
+/* research */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--navy);margin-top:40px}
+.nums>div{padding:28px 28px 0 0}.nums>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.nums b{display:block;font:900 clamp(56px,6.4vw,88px)/1 var(--d);font-stretch:122%;color:var(--navy);letter-spacing:-.04em}
+.nums b em{font-style:normal;color:var(--red)}
+.nums h3{font-size:19px;color:var(--navy);margin:14px 0 8px}
+.nums p{font-size:16px;color:#3c4060}
+.cav{font-size:15px;color:var(--mute);margin-top:30px;max-width:52em}
+@media(max-width:900px){.nums{grid-template-columns:1fr}.nums>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+
+/* order */
+.ord{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.ord::before{content:"";position:absolute;right:-15%;top:-30%;width:60%;height:130%;background:#ffffff07;transform:skewX(-28deg)}
+.ord .w{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,6vw,90px)}
+.ord h2{color:#fff}
+.big{font:900 clamp(96px,13vw,180px)/.85 var(--d);font-stretch:125%;letter-spacing:-.05em;margin:26px 0 14px}
+.big sup{font-size:.28em;vertical-align:top;position:relative;top:.45em;color:var(--pink);margin-right:8px;letter-spacing:0}
+.ord .ld{color:#C9CEE6;font-size:18px;max-width:28em}
+.flow{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:16px}
+.flow li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;font:500 16px/1.45 var(--d);color:#C9CEE6}
+.flow li b{display:block;font-size:17px;color:#fff;margin-bottom:2px}
+.flow li i{width:44px;height:44px;border-radius:12px;background:var(--red);display:grid;place-items:center;font:900 18px var(--d);font-style:normal;color:#fff}
+.bank{margin-top:26px;border:1px dashed #ffffff55;border-radius:14px;padding:16px 18px;font:500 15px/1.6 var(--d);color:#DDE1F2}
+.bank b{color:#fff}
+.blank{background:#FFE58A;color:#3A2E00;padding:0 5px;border-radius:3px}
+form{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:0 40px 80px -40px #000}
+form h3{color:var(--navy);font-size:26px;margin-bottom:4px}
+form .s{font:500 15px var(--d);color:var(--mute);margin-bottom:20px}
+.fl{margin-bottom:16px}
+.fl label{display:block;font:700 14px var(--d);color:var(--navy);margin-bottom:6px}
+.fl input[type=text],.fl input[type=email]{width:100%;height:52px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:500 16px var(--d);background:#fff;color:var(--ink)}
+.fl input:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px #1F2B5B22}
+.drop{border:2px dashed #B9B4A8;border-radius:14px;padding:20px;text-align:center;font:500 15px var(--d);color:var(--mute);background:#fff;position:relative;transition:border-color .2s,background .2s}
+.drop:hover,.drop.ov{border-color:var(--red);background:#FFF5F5}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop b{color:var(--red)}
+.ck{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.45 var(--d);color:var(--mute);margin:6px 0 20px}
+.ck input{width:22px;height:22px;flex:none;accent-color:var(--red);margin-top:1px}
+form .btn{width:100%}
+.err{color:var(--red2);font:600 14px var(--d);min-height:1.3em;margin-top:10px}
+.dm{font:500 13px var(--d);color:var(--mute);margin:8px 0 0;text-align:center}
+@media(max-width:900px){.ord .w{grid-template-columns:1fr}}
+#rc{width:auto;height:auto;max-width:min(520px,94vw);margin:auto;border-radius:20px;background:#fff;color:var(--ink);overflow:hidden}
+#rc::backdrop{background:#141C40cc;backdrop-filter:blur(4px)}
+.rh{background:var(--navy);color:#fff;padding:24px 26px;position:relative}
+.rh h3{font-size:24px}.rh p{margin:4px 0 0;font:500 14px var(--d);color:#C9CEE6}
+.stamp{position:absolute;right:20px;top:20px;border:2.5px solid var(--pink);color:var(--pink);border-radius:8px;padding:6px 10px;font:900 13px var(--d);transform:rotate(8deg)}
+.rb{padding:22px 26px}
+.rb dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 12px;margin:0;font:500 15px var(--d)}
+.rb dt{color:var(--mute)}.rb dd{margin:0;overflow-wrap:anywhere}
+.tot{display:flex;justify-content:space-between;border-top:2px dashed var(--line);margin-top:16px;padding-top:14px;font:800 20px var(--d);color:var(--navy)}
+.nx{font:500 15px/1.5 var(--d);color:#3c4060;margin-top:16px;background:var(--paper);border-radius:12px;padding:14px}
+.rf{display:flex;gap:10px;padding:0 26px 24px;flex-wrap:wrap}
+.rf .btn{min-height:46px;font-size:15px}.rf .btn.o{color:var(--navy)}
+
+/* author split */
+.au{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#fff;min-height:620px}
+.au .ph{position:relative;overflow:hidden;background:var(--navy);margin:0}
+.au .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;}
+.au .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#141C40cc);pointer-events:none}
+.au .ph figcaption{position:absolute;left:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,40px);z-index:2;color:#fff;font:800 clamp(24px,2.6vw,34px)/1.1 var(--d);letter-spacing:-.02em}
+.au .ph figcaption span{display:block;font:600 15px var(--d);color:var(--pink);letter-spacing:0;margin-top:6px}
+.au .tx{padding:clamp(40px,7vw,110px) clamp(20px,6vw,90px);display:flex;flex-direction:column;justify-content:center}
+.au blockquote{margin:0;font:italic 500 clamp(24px,2.6vw,34px)/1.35 var(--b);color:var(--navy)}
+.au blockquote::before{content:"\201C";display:block;font:900 90px/0.6 var(--d);color:var(--red);margin-bottom:10px}
+.au .said{display:block;margin:22px 0;padding:16px 20px;border-radius:4px 18px 18px 18px;background:#FBECEE;border-left:4px solid var(--red);font:600 clamp(19px,2vw,24px)/1.4 var(--d);font-style:normal;color:var(--red2);letter-spacing:-.01em}
+.au .said small{display:block;font:700 13px var(--d);color:var(--mute);margin-bottom:6px;letter-spacing:.02em;text-transform:uppercase}
+.au .tx p{font-size:16px;color:var(--mute);margin-top:22px}
+@media(max-width:860px){.au{grid-template-columns:1fr}.au .ph{aspect-ratio:4/4.4}}
+.fq .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,80px)}
+details{border-top:1.5px solid var(--navy)}details:last-child{border-bottom:1.5px solid var(--navy)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font:750 clamp(17px,1.6vw,20px)/1.3 var(--d);color:var(--navy);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 32px/1 var(--d);color:var(--red);transition:transform .3s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 20px 0;color:#3c4060;font-size:17px}
+@media(max-width:900px){.fq .w{grid-template-columns:1fr}}
+
+/* final + footer */
+.fin{background:var(--navy);color:#fff;text-align:center;overflow:hidden;position:relative}
+.fin h2{color:#fff;font-size:clamp(40px,6.4vw,88px);max-width:11em;margin:0 auto}
+.fin p{color:#B9C0E0;font-size:19px;max-width:30em;margin:22px auto 34px}
+.fin .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.fin .btn.o{color:#fff}
+.fin svg{margin:0 auto 40px;width:min(320px,70vw)}
+footer{background:var(--deep);color:#AEB4D3;padding:60px 0 40px;font:500 15px/1.6 var(--d)}
+footer .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+footer b{color:#fff}
+.cite{background:#ffffff0c;border-radius:12px;padding:16px;font:16px/1.6 var(--b);color:#DDE1F2;margin-top:8px}
+.cp{grid-column:1/-1;border-top:1px solid #ffffff1c;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.cpy{background:none;border:1px solid #ffffff44;color:#fff;border-radius:99px;padding:0 14px;min-height:40px;font:600 13px var(--d);cursor:pointer;margin-top:10px}
+@media(max-width:760px){footer .w{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Langkau ke kandungan</a>
+<div id="sheet" aria-hidden="true"><div class="f"><div class="fa"><svg viewBox="0 0 150 150"><g stroke="#1F2B5B" stroke-width="1.2" fill="none" opacity=".35"><path id="c1" d="M0 0L150 150"/><path id="c2" d="M150 0L0 150"/><path id="c3" d="M75 0V150"/><path id="c4" d="M0 75H150"/></g></svg></div><div class="fb"></div></div></div>
+<button id="skipi" type="button">Langkau animasi</button>
+
+<nav id="nav">
+  <div class="w">
+    <a class="logo" href="#top"><b></b>Direct Instruction</a>
+    <ul>
+      <li><a href="#pelajaran">Di dalam kelas</a></li>
+      <li><a href="#rancangan">Rancangan pengajaran</a></li>
+      <li><a href="#pratonton">Pratonton</a></li>
+      <li><a href="#percuma">Sampel percuma</a></li>
+      <li><a href="#soalan">Soalan lazim</a></li>
+    </ul>
+    <a class="btn r" href="#beli">Beli · RM23</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="w">
+    <div>
+      <div class="kick hx">KSSM Matematik Tambahan · Tingkatan 4 dan 5</div>
+      <div class="pre hx">Panduan</div>
+      <h1 aria-label="Direct Instruction"><span class="l"><span class="hl">D<span class="idot" id="dot1">ı<i></i></span>rect</span></span><span class="l"><span class="hl">Instruct<span class="idot">ı<i></i></span>on</span></span></h1>
+      <p class="sub hx">Panduan Pengajaran Eksplisit untuk cikgu Matematik Tambahan, lengkap dengan empat contoh rancangan pengajaran yang boleh terus dibawa ke kelas.</p>
+      <div class="cta hx">
+        <a class="btn r" href="#beli">Dapatkan e-buku <span class="a">→</span></a>
+        <a class="btn o" href="#percuma">Baca sampel percuma</a>
+        <span class="pr">PDF <b>RM23</b></span>
+      </div>
+    </div>
+    <svg class="stairs" id="stairs" viewBox="0 0 620 470" role="img" aria-label="Tangga tiga blok: I Do, guru memodelkan; We Do, bersama-sama murid; You Do, murid berdikari"></svg>
+    <div class="meta hx"><span><b>98</b> halaman berwarna</span><span><b>4</b> rancangan pengajaran 60 dan 90 minit</span><span><b>5</b> lampiran dan templat</span><span>eISBN <b>978-629-93440-1-8</b></span></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="demo sec" id="pelajaran">
+  <div class="w">
+    <div class="hd">
+      <div><span class="lbl">Di dalam kelas</span><h2>Aliran satu sesi pengajaran eksplisit.</h2></div>
+      <p>Petikan sebenar daripada Rancangan Pengajaran 2 (Hukum Logaritma), bermula dengan I Do hingga Latihan Kendiri.</p>
+    </div>
+    <div class="stage" id="stage">
+      <ol class="rail" id="rail">
+        <li class="on"><i></i><div>I Do<small>guru memodelkan</small></div></li>
+        <li><i></i><div>We Do<small>bersama-sama murid</small></div></li>
+        <li><i></i><div>Semakan Kefahaman (CFU)<small>semua murid menjawab</small></div></li>
+        <li><i></i><div>Titik keputusan<small>sedia atau Pelan B</small></div></li>
+        <li><i></i><div>Latihan Kendiri (You Do)<small>murid berdikari</small></div></li>
+        <span class="pg" id="pgl"></span>
+      </ol>
+      <div class="board" id="board">
+        <div class="pan on">
+          <span class="tg">I Do · fikir lantang</span>
+          <p class="q ani">“<b>Saya semak dahulu: adakah semua asas sama?</b> Ya. <b>Bila logaritma ditambah, saya darab nombornya. Bila ditolak, saya bahagi.</b>”</p>
+          <h3 class="ani">Nilaikan log<sub>3</sub> 18 + log<sub>3</sub> 6 − log<sub>3</sub> 4 tanpa kalkulator.</h3>
+          <div class="m">
+            <span class="ln ani">= log<sub>3</sub> (18 × 6 ÷ 4)</span>
+            <span class="ln ani">= log<sub>3</sub> 27</span>
+            <span class="ln ani">= 3 <span class="nt">kerana 3³ = 27</span></span>
+            <span class="ln ani"><span class="ok">✓ Semakan kalkulator: 3</span></span>
+          </div>
+        </div>
+        <div class="pan">
+          <span class="tg">We Do · bersama-sama murid</span>
+          <h3 class="ani">Nilaikan log<sub>5</sub> 50 − log<sub>5</sub> 2.</h3>
+          <p class="q ani">Guru bertanya, murid menjawab setiap langkah: “Ditolak, jadi kita …?” “Bahagi.”</p>
+          <div class="m">
+            <span class="ln ani">= log<sub>5</sub> (50 ÷ 2)</span>
+            <span class="ln ani">= log<sub>5</sub> 25</span>
+            <span class="ln ani">= 2</span>
+          </div>
+        </div>
+        <div class="pan">
+          <span class="tg rd">Semakan Kefahaman (CFU) · papan putih mini</span>
+          <h3 class="ani">Nilaikan log<sub>6</sub> 4 + log<sub>6</sub> 9.</h3>
+          <p class="ani" style="font-size:16px;color:#3c4060;margin:0">Semua 30 murid mengangkat papan serentak. Dalam beberapa saat, cikgu tahu siapa yang sudah faham dan siapa yang belum. Empat murid menulis log<sub>6</sub> 13, kesilapan yang paling lazim untuk topik ini.</p>
+          <div class="wbs" id="wbs"></div>
+          <div class="cnt ani"><b id="pct">87%</b>betul, iaitu 26 daripada 30 murid</div>
+        </div>
+        <div class="pan">
+          <span class="tg">Titik keputusan</span>
+          <h3 class="ani">Sedia untuk Latihan Kendiri?</h3>
+          <p class="ani" style="font-size:16px;color:#3c4060;margin:0">Dua soalan semakan kepada semua murid. Nilai ambang 80% diadaptasi daripada Prinsip 7 Rosenshine.</p>
+          <div class="meter ani"><div class="fill" id="fill">87% · 26/30 murid</div><div class="th"><span>ambang 80%</span></div></div>
+          <div class="fork">
+            <div class="go ani"><b>80% atau lebih</b>Teruskan ke Latihan Kendiri.</div>
+            <div class="ani"><b>Kurang daripada 80%</b>Pelan B: contoh jalan kerja tambahan, We Do baharu, kumpulan kecil bersama guru.</div>
+          </div>
+        </div>
+        <div class="pan">
+          <span class="tg rd">Latihan Kendiri (You Do)</span>
+          <h3 class="ani">Setiap murid berlatih pada tahap yang sesuai.</h3>
+          <div class="tiers">
+            <div class="ani"><b>Sokongan</b>Soalan berpandu dengan langkah pertama diberi.</div>
+            <div class="ani"><b>Pengukuhan</b>Soalan setara peperiksaan dengan semakan kalkulator.</div>
+            <div class="ani"><b>Pengayaan</b>Soalan KBAT yang menggabungkan hukum.</div>
+          </div>
+          <p class="ani" style="font:600 16px var(--d);color:var(--navy);margin:0">Pelajaran ditutup dengan Tiket Keluar dan semakan berkala minggu hadapan.</p>
+        </div>
+      </div>
+    </div>
+    <p class="src">Sumber: Bab 7, Rancangan Pengajaran 2. Jawapan dan peratusan murid dalam demonstrasi ini ialah contoh ilustrasi.</p>
+  </div>
+</section>
+
+<section class="rps" id="rancangan">
+  <div class="w hd"><span class="lbl">Bahagian B</span><h2>Empat contoh rancangan pengajaran.</h2><p>Setiap satu ada skrip fikir lantang, contoh jalan kerja, contoh kesilapan, rutin pembetulan ralat, latihan tiga tahap beserta jawapan dan jadual bukti Standard 4.</p></div>
+  <div class="track" id="track"></div>
+</section>
+
+<section class="sec" id="isi">
+  <div class="w">
+    <span class="lbl">Isi buku</span><h2>Apa yang ada dalam buku ini.</h2>
+    <div class="toc">
+      <div><h3>Bahagian A</h3><ol><li><span>Bab 1</span>Pengenalan</li><li><span>Bab 2</span>Mengapa Ia Berkesan</li><li><span>Bab 3</span>Komponen Rancangan Pengajaran Direct Instruction</li><li><span>Bab 4</span>Penjajaran dengan DSKP dan Konteks KPM</li><li><span>Bab 5</span>Penjajaran dengan Standard 4 SKPM Kualiti@Sekolah</li></ol></div>
+      <div><h3>Bahagian B</h3><ol><li><span>Bab 6</span>Jenis-jenis Punca Persamaan Kuadratik</li><li><span>Bab 7</span>Hukum Logaritma</li><li><span>Bab 8</span>Petua Rantai</li><li><span>Bab 9</span>Menyelesaikan Persamaan Trigonometri</li></ol></div>
+      <div><h3>Lampiran</h3><ol><li><span>A</span>Templat rancangan pengajaran (muat turun melalui kod QR)</li><li><span>B</span>Senarai semak pencerapan</li><li><span>C</span>Bank soalan Penutup, Tiket Keluar dengan SEL dan kad rujukan pantas</li><li><span>D</span>Senarai tindakan Standard 4</li><li><span>E</span>Rujukan</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="pv sec" id="pratonton">
+  <div class="w">
+    <div class="hd"><div><span class="lbl" style="color:var(--pink)">Pratonton</span><h2>Intai beberapa halaman.</h2></div><p>Klik mana-mana halaman untuk membesarkannya.</p></div>
+    <div class="pages" id="pages"></div>
+  </div>
+</section>
+<dialog id="lb" aria-label="Pratonton halaman">
+  <div class="lb">
+    <div class="pn"><button type="button" id="lbp" aria-label="Halaman sebelumnya">←</button></div>
+    <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+    <div class="pn"><button type="button" id="lbn" aria-label="Halaman seterusnya">→</button></div>
+    <button type="button" class="x" id="lbx" aria-label="Tutup">✕</button>
+  </div>
+</dialog>
+
+<section class="smp sec" id="percuma">
+  <div class="w">
+    <div>
+      <span class="lbl" style="color:#FFD0D4">Sampel percuma</span>
+      <h2>Cuba satu pelajaran dahulu, percuma.</h2>
+      <p>Muat turun Bab 1 dan Rancangan Pengajaran 2 (Hukum Logaritma) tanpa perlu isi borang. Ajar di kelas cikgu minggu ini, kemudian baru putuskan.</p>
+      <a class="btn" href="https://drive.google.com/file/d/1EUyrst4sKq9u_59lFu9Tzs5bGjIrl63T/view?usp=drivesdk" target="_blank" rel="noopener" id="smpl">Muat turun sampel PDF <span class="a">↓</span></a>
+      <small>PDF 17 halaman, kira-kira 6 MB.</small>
+    </div>
+    <div class="fan" aria-hidden="true"><img src="img/h11-11.jpg" alt=""><img src="img/h53-53.jpg" alt=""><img src="img/h54-54.jpg" alt=""></div>
+  </div>
+</section>
+
+<section class="sec" id="bukti">
+  <div class="w">
+    <span class="lbl">Bab 2</span><h2>Mengapa ia berkesan?</h2>
+    <div class="nums">
+      <div class="rv"><b>10</b><h3>Prinsip Pengajaran Rosenshine</h3><p>Rosenshine (2012) dipetakan kepada setiap komponen rancangan pengajaran.</p></div>
+      <div class="rv"><b>16</b><h3>Elemen Archer dan Hughes</h3><p>Kerangka <i>explicit instruction</i> Archer dan Hughes (2011) menjadi asas struktur pelajaran.</p></div>
+      <div class="rv"><b>0<em>.</em>56</b><h3>Saiz kesan Direct Instruction</h3><p>Hattie (2023), <i>Visible Learning: The Sequel</i>, Jadual 13.1: lapan meta-analisis, 3,052 kajian.</p></div>
+    </div>
+    <p class="cav">Saiz kesan ialah purata meta-analisis dan tidak menjamin hasil di setiap bilik darjah. Bab 2 membincangkan batasan dan kritikan terhadap angka ini.</p>
+  </div>
+</section>
+
+<section class="ord sec" id="beli">
+  <div class="w">
+    <div>
+      <span class="lbl" style="color:var(--pink)">Dapatkan versi digital</span>
+      <h2>Mulakan pengajaran eksplisit di kelas cikgu minggu ini.</h2>
+      <div class="big"><sup>RM</sup>23</div>
+      <p class="ld">Fail PDF berwarna 98 halaman, bersama templat rancangan pengajaran dalam Word yang boleh cikgu sunting.</p>
+      <ol class="flow">
+        <li><i>1</i><div><b>Buat bayaran RM23</b>Imbas kod QR DuitNow atau buat pindahan bank ke akaun di bawah.</div></li>
+        <li><i>2</i><div><b>Isi borang dan muat naik bukti</b>Nama, sekolah, emel dan resit pindahan.</div></li>
+        <li><i>3</i><div><b>Terima resit dan e-buku serta-merta</b>Satu emel berisi resit dan fail PDF dihantar sebaik sahaja borang dihantar.</div></li>
+      </ol>
+      <div class="bank" style="display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:16px;align-items:center"><div><b>Butiran bayaran</b><br>Bank: GX Bank Berhad<br>No. akaun: <span class="blank">isi sendiri sebelum dilancarkan</span><br>Nama pemegang akaun: Zefry Hanif Bin Burham@Borhan</div><img src="img/qr-duitnow.png" alt="Kod QR DuitNow (Malaysia National QR) untuk bayaran kepada Zefry Hanif Bin Burham@Borhan" style="width:140px;border-radius:12px;background:#fff"></div>
+    </div>
+    <form id="form" novalidate>
+      <h3>Borang tempahan</h3>
+      <p class="s">Semua ruangan wajib diisi.</p>
+      <div class="fl"><label for="nama">Nama penuh</label><input type="text" id="nama" autocomplete="name" required></div>
+      <div class="fl"><label for="sekolah">Sekolah</label><input type="text" id="sekolah" autocomplete="organization" required></div>
+      <div class="fl"><label for="emel">Emel</label><input type="email" id="emel" autocomplete="email" required></div>
+      <div class="fl"><label for="bukti">Bukti pembayaran</label><div class="drop" id="drop"><input type="file" id="bukti" accept="image/*,application/pdf" required><span id="dropt"><b>Pilih fail</b> atau seret ke sini<br>JPG, PNG atau PDF, maksimum 5 MB</span></div></div>
+      <label class="ck"><input type="checkbox" id="pdpa" required><span>Saya bersetuju maklumat ini digunakan untuk memproses tempahan dan menghantar resit sahaja, selaras dengan Akta Perlindungan Data Peribadi 2010.</span></label>
+      <button class="btn r" type="submit">Hantar tempahan <span class="a">→</span></button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </div>
+</section>
+<dialog id="rc" aria-labelledby="rct">
+  <div class="rh"><h3 id="rct">Tempahan diterima</h3><p>Resit tempahan</p><div class="stamp">DITERIMA</div></div>
+  <div class="rb"><dl id="rcd"></dl><div class="tot"><span>Jumlah</span><span>RM23.00</span></div><div class="nx">Resit ini dan e-buku PDF sudah dihantar ke emel cikgu. Jika tiada dalam peti masuk, semak folder Spam atau Promosi.</div></div>
+  <div class="rf"><button class="btn r" type="button" id="rcc">Salin no. rujukan</button><button class="btn o" type="button" id="rcx">Tutup</button></div>
+</dialog>
+
+<section class="au" aria-label="Penulis">
+  <figure class="ph"><img src="img/penulis.jpg" alt="Ts. Zefry Hanif bin Burham @ Borhan"><figcaption>Ts. Zefry Hanif bin Burham @ Borhan<span>Guru Cemerlang Matematik Tambahan<br>Guru Kanan Mata Pelajaran</span></figcaption></figure>
+  <div class="tx">
+    <span class="lbl">Penulis</span>
+    <blockquote>Pernahkah cikgu melihat murid mengaku faham semasa cikgu mengajar, tetapi hilang arah apabila membuat latihan sendiri di dalam kelas?<span class="said"><small>Kata murid</small>“Bila cikgu buat, nampak senang. Bila saya buat, saya buntu.”</span>Buku ini ditulis untuk merapatkan jurang itu.</blockquote>
+    <p class="lit" style="font-size:17px;color:#3c4060;border-left:3px solid var(--red);padding-left:14px">Dalam literatur pendidikan, keadaan ini dikenali sebagai <i>ilusi kecekapan</i> (<i>illusion of competence</i>): murid berasa sudah faham kerana langkah guru nampak lancar, sedangkan mereka belum mampu melakukannya sendiri (Koriat dan Bjork, 2005).</p>
+    <p>Edisi Pertama 2027.</p>
+  </div>
+</section>
+
+<section class="fq sec" id="soalan">
+  <div class="w"><div><span class="lbl">Soalan</span><h2>Soalan yang selalu ditanya</h2></div><div id="faq"></div></div>
+</section>
+
+<section class="fin sec">
+  <div class="w">
+    <svg id="stairs2" viewBox="0 0 620 470" aria-hidden="true"></svg>
+    <h2>Mulakan dengan satu pelajaran minggu ini.</h2>
+    <p>Muat turun sampel percuma, atau terus dapatkan keempat-empat rancangan pengajaran.</p>
+    <div class="cta"><a class="btn r" href="#beli">Dapatkan e-buku · RM23 <span class="a">→</span></a><a class="btn o" href="#percuma">Baca sampel percuma</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div><b>Panduan Direct Instruction: Pengajaran Eksplisit untuk Matematik Tambahan</b><br>Ts. Zefry Hanif bin Burham @ Borhan · Edisi Pertama 2027<br>eISBN 978-629-93440-1-8</div>
+        <div class="cp"><span>© 2027 cikgujep</span></div>
+  </div>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=window.gsap&&window.ScrollTrigger&&!RM;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* staircase svg (oblique like the cover) */
+const NS='http://www.w3.org/2000/svg';
+function stairs(svg,labels){
+  const dx=46,dy=34,base=440,boxes=[[20,170,120,'#3A4682','#4D5A9A','#2E3870','I Do','guru memodelkan'],[190,170,240,'#8089B6','#98A1C8','#6C76A6','We Do','bersama-sama murid'],[360,170,380,'#D9434F','#E2666F','#B8323D','You Do','murid berdikari']];
+  let h='';
+  h+=`<polygon class="sh" points="10,${base} ${530+dx+20},${base} ${530+dx+46},${base+22} 30,${base+22}" fill="#00000033"/>`;
+  boxes.forEach((b,i)=>{const[x,w,ht,cf,ct,cs,t,s]=b,y=base-ht;
+    h+=`<g class="bx" data-i="${i}">`+
+    `<polygon points="${x},${y} ${x+dx},${y-dy} ${x+w+dx},${y-dy} ${x+w},${y}" fill="${ct}"/>`+
+    `<polygon points="${x+w},${y} ${x+w+dx},${y-dy} ${x+w+dx},${base-dy} ${x+w},${base}" fill="${cs}"/>`+
+    `<rect x="${x}" y="${y}" width="${w}" height="${ht}" fill="${cf}"/>`+
+    `<path d="M${x} ${y}L${x+w} ${base}M${x+w} ${y}L${x} ${base}" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.2" fill="none"/>`+
+    `<polygon points="${x+w/2},${y+ht/2} ${x+w},${base} ${x},${base}" fill="#000" opacity=".08"/>`+
+    (labels?`<text x="${x+16}" y="${y+40}" fill="#fff" font-size="26" font-weight="800">${t}</text><text x="${x+16}" y="${y+66}" fill="#fff" fill-opacity=".85" font-size="15" font-weight="500">${s}</text>`:'')+
+    `</g>`});
+  svg.innerHTML=h;
+}
+stairs($('#stairs'),true);stairs($('#stairs2'),false);
+
+/* RP panels */
+const rps=[
+ ['1','Tingkatan 4','Jenis-jenis Punca Persamaan Kuadratik','2.2 Jenis-jenis Punca Persamaan Kuadratik','2.2.1, 2.2.2','Perkaitan antara nilai pembezalayan dan jenis punca, dengan tiga graf kuadratik sebagai Set Induksi.','bab-6'],
+ ['2','Tingkatan 4','Hukum Logaritma','4.3 Hukum Logaritma','4.3.3','Diberi log<sub>2</sub> 3 = p dan log<sub>2</sub> 5 = q, ungkapkan log<sub>2</sub> 45 dalam sebutan p dan q.','bab-7'],
+ ['3','Tingkatan 5','Petua Rantai','2.2 Pembezaan Peringkat Pertama','2.2.3','Bezakan y = (3x + 2)<sup>5</sup> terhadap x, bermula dengan mengenal pasti fungsi dalam dan fungsi luar.','bab-8'],
+ ['4','Tingkatan 5','Persamaan Trigonometri','6.6 Aplikasi Fungsi Trigonometri','6.6.1','Selesaikan persamaan trigonometri dengan sudut rujukan, sukuan dan identiti.','bab-9']];
+$('#track').innerHTML=rps.map(r=>`<article class="rp"><figure><img src="img/${r[6]}.jpg" alt="Gambar origami pembuka Rancangan Pengajaran ${r[0]}"><span class="n">${r[0]}</span></figure><div class="c"><span class="t">Rancangan Pengajaran ${r[0]} · ${r[1]}</span><h3>${r[2]}</h3><dl><dt>Standard Kandungan</dt><dd>${r[3]}</dd><dt>Standard Pembelajaran</dt><dd>${r[4]}</dd><dt>Masa</dt><dd>60 minit, dengan penyesuaian 90 minit</dd></dl><div class="ex">Contoh daripada pelajaran<span class="m">${r[5]}</span></div></div></article>`).join('');
+
+/* pages + lightbox */
+const pg=[['h11-11','Bab 2: Prinsip Rosenshine'],['h18-18','Bab 3: Aliran pengajaran'],['h42-42','RP 1: Set Induksi'],['h53-53','RP 2: Contoh jalan kerja'],['h54-54','RP 2: Contoh kesilapan'],['h87-87','Lampiran C: Kad rujukan pantas']];
+$('#pages').innerHTML=pg.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Besarkan halaman: ${p[1]}"><img src="img/${p[0]}.jpg" alt="" loading="lazy"><span>${p[1]}</span></button>`).join('');
+const lb=$('#lb');let li=0;
+const show=i=>{li=(i+pg.length)%pg.length;$('#lbi').src=`img/${pg[li][0]}.jpg`;$('#lbi').alt=pg[li][1];$('#lbc').textContent=`${pg[li][1]} (${li+1}/${pg.length})`};
+$('#pages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lb.showModal()});
+$('#lbp').onclick=()=>show(li-1);$('#lbn').onclick=()=>show(li+1);$('#lbx').onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+lb.addEventListener('click',e=>{if(e.target.classList.contains('lb'))lb.close()});
+
+/* FAQ */
+const faq=[['Adakah buku ini sesuai untuk guru selain Matematik Tambahan?','Ya, terutamanya Bahagian A. Contoh pelajaran ialah Matematik Tambahan, tetapi Bahagian A menerangkan prinsip yang sama untuk sebarang kemahiran berlangkah. Guru matematik lain dan pemimpin instruksional boleh menggunakan bahagian itu.'],
+ ['Adakah rancangan pengajaran ini selaras dengan DSKP?','Ya. Setiap rancangan menyatakan kod SK dan SP sebenar daripada DSKP Matematik Tambahan, dan setiap fasa ditandakan dengan item Standard 4 SKPM Kualiti@Sekolah yang dibuktikannya.'],
+ ['Apakah kandungan sampel percuma?','Bab 1 dan Rancangan Pengajaran 2 (Hukum Logaritma) secara penuh. Cukup untuk cikgu cuba ajar satu pelajaran sebelum membuat keputusan.'],
+ ['Apakah yang saya dapat dengan RM23?','Satu fail PDF berwarna 98 halaman: asas Pengajaran Eksplisit (Bab 1 hingga 5), empat contoh rancangan pengajaran lengkap (Bab 6 hingga 9), dan lampiran berisi templat Word yang boleh disunting, senarai semak pencerapan, bank soalan Penutup, Tiket Keluar dengan soalan sosial-emosi (SEL) serta kad rujukan pantas.'],
+ ['Bilakah saya akan menerima e-buku?','Serta-merta. Sebaik sahaja borang dihantar, cikgu terima satu emel berisi resit dan e-buku PDF sebagai lampiran. Jika tiada dalam peti masuk, semak folder Spam atau Promosi.']];
+$('#faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* CFU boards */
+const ans=Array.from({length:30},(_,i)=>[3,14,19,27].includes(i)?'log<sub>6</sub>13':'2');
+$('#wbs').innerHTML=ans.map(a=>`<div class="wb${a==='2'?'':' x'}"><span>${a}</span></div>`).join('');
+
+/* nav */
+const nav=$('#nav'),hero=$('#top');
+const navS=()=>{nav.classList.toggle('s',scrollY>hero.offsetHeight-80);nav.classList.toggle('d',scrollY>8)};
+addEventListener('scroll',navS,{passive:true});navS();
+
+/* lesson stage logic */
+const pans=$$('#board .pan'),rail=$$('#rail li'),pgl=$('#pgl');let cur=-1;
+function setStage(k){
+  if(k===cur)return;cur=k;
+  pans.forEach((p,i)=>p.classList.toggle('on',i===k));
+  rail.forEach((r,i)=>{r.classList.toggle('on',i===k);r.classList.toggle('dn',i<k)});
+  if(!G)return;
+  const p=pans[k];
+  gsap.fromTo(p.querySelectorAll('.ani'),{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.5,stagger:.12,ease:'power3.out',overwrite:true});
+  if(k===2){gsap.fromTo('#wbs .wb',{autoAlpha:0,y:30,rotate:-6},{autoAlpha:1,y:0,rotate:0,duration:.4,stagger:.02,ease:'back.out(2)',overwrite:true});
+    const o={v:0};gsap.to(o,{v:87,duration:1.1,delay:.3,ease:'power2.out',onUpdate:()=>$('#pct').textContent=Math.round(o.v)+'%'})}
+  else if(k>2)$('#pct').textContent='87%';
+  if(k===3)gsap.fromTo('#fill',{width:'0%'},{width:'87%',duration:1,delay:.2,ease:'power3.out'});
+}
+
+/* contact copy */
+const copy=(t,b)=>navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Disalin';setTimeout(()=>b.textContent=o,1600)}).catch(()=>{b.textContent='Salin tidak dibenarkan'});
+
+
+/* form */
+/* Tampal URL aplikasi web Apps Script di sini. Kosong = mod demo. */
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxgCFcHL2eHqXcNM1Ciu5g1waEfWM_sO_3WLfCZFUDxNl8YVhBISVTyKrzsVQHhWTjgeQ/exec';
+const form=$('#form'),err=$('#err'),file=$('#bukti'),drop=$('#drop'),dropt=$('#dropt');let ref='';
+file.addEventListener('change',()=>{const f=file.files[0];dropt.innerHTML=f?`<b>${esc(f.name)}</b><br>${(f.size/1048576).toFixed(2)} MB`:'<b>Pilih fail</b> atau seret ke sini'});
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,()=>drop.classList.add('ov')));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('ov')));
+form.addEventListener('submit',e=>{
+  e.preventDefault();err.textContent='';const v=id=>$('#'+id).value.trim();
+  if(!v('nama')||!v('sekolah'))return err.textContent='Sila isi nama dan sekolah.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('emel')))return err.textContent='Sila semak alamat emel.';
+  const f=file.files[0];if(!f)return err.textContent='Sila muat naik bukti pembayaran.';
+  if(f.size>5242880)return err.textContent='Fail melebihi 5 MB.';
+  if(!$('#pdpa').checked)return err.textContent='Sila tandakan persetujuan.';
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  ref=`DI-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;
+  const showRc=()=>{
+    const rows=[['No. rujukan',ref],['Tarikh',`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`],['Nama',v('nama')],['Sekolah',v('sekolah')],['Emel',v('emel')],['Item','E-buku Panduan Direct Instruction (PDF)'],['Bukti',f.name],['Status','E-buku dihantar ke emel']];
+    $('#rcd').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+    $('#rc').showModal();
+    if(G)gsap.from('#rc .stamp',{scale:2.2,autoAlpha:0,duration:.5,delay:.25,ease:'back.out(2.5)'});
+  };
+  if(!SCRIPT_URL){showRc();return}
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Menghantar...';
+  const rd=new FileReader();
+  rd.onload=()=>fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({ref,nama:v('nama'),sekolah:v('sekolah'),emel:v('emel'),fail:f.name,jenis:f.type,data:String(rd.result).split(',')[1]})})
+    .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||'gagal');showRc();form.reset();dropt.innerHTML='<b>Pilih fail</b> atau seret ke sini<br>JPG, PNG atau PDF, maksimum 5 MB'})
+    .catch(()=>{err.textContent='Tempahan gagal dihantar. Sila cuba lagi atau hubungi penulis.'})
+    .finally(()=>{btn.disabled=false;btn.innerHTML='Hantar tempahan <span class="a">→</span>'});
+  rd.onerror=()=>{err.textContent='Fail tidak dapat dibaca.';btn.disabled=false;btn.innerHTML='Hantar tempahan <span class="a">→</span>'};
+  rd.readAsDataURL(f);
+});
+$('#rcx').onclick=()=>$('#rc').close();
+$('#rcc').onclick=e=>copy(ref,e.currentTarget);
+
+/* ---------- motion ---------- */
+if(!G){setStage(0);pans.forEach(p=>p.classList.add('on'))}
+else{
+  gsap.registerPlugin(ScrollTrigger);
+  const stage=$('#stage');stage.classList.add('pin');setStage(0);
+
+  /* intro: paper sheet -> crease -> flips red -> becomes the dot on the i */
+  const sheet=$('#sheet'),skip=$('#skipi'),dot=$('#dot1 i');
+  let seen=false;try{seen=sessionStorage.getItem('di2')==='1'}catch(e){}
+  const tl=gsap.timeline({paused:true,onComplete:()=>{sheet.remove();skip.remove();document.documentElement.style.overflow='';try{sessionStorage.setItem('di2','1')}catch(e){}}});
+  gsap.set('.hl',{yPercent:110});gsap.set('.hx',{autoAlpha:0,y:24});gsap.set('#stairs .bx',{scaleY:0,transformOrigin:'50% 100%'});gsap.set('#stairs text',{autoAlpha:0});gsap.set('#stairs .sh',{autoAlpha:0});gsap.set('.idot i',{autoAlpha:0});
+  if(!seen){
+    document.documentElement.style.overflow='hidden';
+    sheet.style.display='block';skip.style.display='block';
+    ['#c1','#c2','#c3','#c4'].forEach(c=>{const l=$(c).getTotalLength();gsap.set(c,{strokeDasharray:l,strokeDashoffset:l})});
+    tl.from(sheet,{scale:.2,rotate:-45,autoAlpha:0,duration:.6,ease:'back.out(1.6)'})
+      .to(['#c1','#c2','#c3','#c4'],{strokeDashoffset:0,duration:.5,stagger:.12,ease:'power2.inOut'})
+      .to('#sheet .f',{rotateY:180,duration:.7,ease:'power3.inOut'},'+=.05')
+      .to('#sheet .fb',{borderRadius:'50%',duration:.4},'-=.15')
+      .add(()=>{},'fly')
+      .to(sheet,{duration:.75,ease:'power3.in',x:()=>{const r=dot.getBoundingClientRect();return r.left+r.width/2-innerWidth/2},y:()=>{const r=dot.getBoundingClientRect();return r.top+r.height/2-innerHeight/2},scale:()=>dot.getBoundingClientRect().width/150},'fly')
+      .set(sheet,{autoAlpha:0}).set('.idot i',{autoAlpha:1})
+      .fromTo('#dot1 i',{scale:1.8},{scale:1,duration:.5,ease:'elastic.out(1,.4)'});
+  }
+  tl.to('.hl',{yPercent:0,duration:.9,stagger:.1,ease:'power4.out'},seen?0:'-=.55')
+    .set('.idot i',{autoAlpha:1},'<')
+    .to('#stairs .sh',{autoAlpha:1,duration:.4},'-=.6').to('#stairs .bx',{scaleY:1,duration:.8,stagger:.14,ease:'back.out(1.4)'},'-=.6')
+    .to('#stairs text',{autoAlpha:1,duration:.4,stagger:.08},'-=.3')
+    .to('.hx',{autoAlpha:1,y:0,duration:.7,stagger:.08,ease:'power3.out'},'-=1.1');
+  const go=()=>tl.play();
+  skip.onclick=()=>tl.progress(1);
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,150));
+
+  const mm=gsap.matchMedia();
+  /* lesson pin */
+  mm.add('(min-width:0px)',()=>{
+    ScrollTrigger.create({trigger:'#stage',start:'top 90px',end:'+=2600',pin:true,scrub:true,onUpdate:s=>{setStage(Math.min(4,Math.floor(s.progress*5)));pgl.style.height=(s.progress*100)+'%'}});
+  });
+  /* RP horizontal scroll on wide screens */
+  mm.add('(min-width:901px)',()=>{
+    const tr=$('#track');
+    const dist=()=>tr.scrollWidth-innerWidth;
+    gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#rancangan',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+    $$('.rp figure img').forEach(img=>gsap.fromTo(img,{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:'#rancangan',start:'top top',end:()=>'+='+dist(),scrub:true}}));
+  });
+  /* reveals */
+  $$('.sec h2, .toc>div, .nums>div, .pages button, details, .ord .flow li, form, .au blockquote, .smp .fan img').forEach(el=>gsap.from(el,{autoAlpha:0,y:40,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+  gsap.from('#stairs2 .bx',{scaleY:0,transformOrigin:'50% 100%',stagger:.15,duration:.8,ease:'back.out(1.4)',scrollTrigger:{trigger:'#stairs2',start:'top 85%',once:true}});
+  gsap.to('.nums b',{scrollTrigger:{trigger:'.nums',start:'top 80%',once:true},keyframes:[{y:-6,duration:.2},{y:0,duration:.3}],stagger:.1});
+}
+}
+</script>
+</body>
+</html>
