@@ -153,7 +153,7 @@ h1 .l>span{display:inline-block}
 .rp dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 14px;margin:0 0 20px;font:500 15px/1.45 var(--d)}
 .rp dt{color:var(--mute)}.rp dd{margin:0;color:var(--ink)}
 .rp .gh{margin:0 0 8px;font:700 13px var(--d);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.rp .gt{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;font:600 16px/1.4 var(--d);color:var(--navy)}
+.rp .gt{list-style:none;margin:0;padding:0;display:grid;gap:10px;font:600 16px/1.4 var(--d);color:var(--navy)}
 .rp .gt li{position:relative;padding-left:28px}
 .rp .gt li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;line-height:20px;text-align:center}
 .rp .ex{margin-top:auto;background:#fff;border-radius:16px;padding:16px 18px;font:500 15px var(--d);color:var(--mute)}
@@ -589,7 +589,12 @@ const rps=[
  ['2','Tingkatan 4','Hukum Logaritma','4.3 Hukum Logaritma','4.3.3','Diberi log<sub>2</sub> 3 = p dan log<sub>2</sub> 5 = q, ungkapkan log<sub>2</sub> 45 dalam sebutan p dan q.','bab-7'],
  ['3','Tingkatan 5','Petua Rantai','2.2 Pembezaan Peringkat Pertama','2.2.3','Bezakan y = (3x + 2)<sup>5</sup> terhadap x, bermula dengan mengenal pasti fungsi dalam dan fungsi luar.','bab-8'],
  ['4','Tingkatan 5','Persamaan Trigonometri','6.6 Aplikasi Fungsi Trigonometri','6.6.1','Selesaikan persamaan trigonometri dengan sudut rujukan, sukuan dan identiti.','bab-9']];
-$('#track').innerHTML=rps.map(r=>`<article class="rp"><figure><img src="img/${r[6]}.jpg" alt="Gambar origami pembuka Rancangan Pengajaran ${r[0]}"><span class="n">${r[0]}</span></figure><div class="c"><span class="t">Rancangan Pengajaran ${r[0]} · ${r[1]}</span><h3>${r[2]}</h3><dl><dt>Standard Kandungan</dt><dd>${r[3]}</dd><dt>Standard Pembelajaran</dt><dd>${r[4]}</dd><dt>Masa</dt><dd>60 minit, dengan penyesuaian 90 minit</dd></dl><p class="gh">Dalam rancangan ini</p><ul class="gt"><li>Skrip fikir lantang untuk fasa I Do</li><li>Kesilapan lazim murid dan cara membetulkannya</li><li>Latihan tiga tahap beserta jawapan</li></ul><div class="ex">Contoh daripada pelajaran<span class="m">${r[5]}</span></div></div></article>`).join('');
+const rpIn=[
+ ['Rutin membulatkan a, b dan c bersama tandanya sebelum mengira b<sup>2</sup> − 4ac','Kesilapan lazim: mengambil c = 5 sebelum persamaan ditulis dalam bentuk am','Beza "punca nyata" (≥ 0) dengan "dua punca berbeza" (&gt; 0)'],
+ ['Set Induksi: jadual logaritma Napier (1614)','Kesilapan lazim: log (a + b) = log a + log b, diuji sendiri oleh murid dengan kalkulator','Soalan KBAT: cari kesilapan dalam log<sub>2</sub> 12 = log<sub>2</sub> 4 × log<sub>2</sub> 3'],
+ ['Kesilapan lazim: lupa mendarab dengan terbitan fungsi dalam','Semakan kecerunan tangen dengan GeoGebra atau kalkulator grafik','Pengayaan: kadar perubahan isi padu belon yang ditiup'],
+ ['Lakaran graf y = sin x dan y = kos x untuk menentukan bilangan penyelesaian','Kesilapan lazim: berhenti pada jawapan kalkulator, atau membahagi dengan sin x lalu kehilangan sin x = 0','Soalan dalam darjah dan radian']];
+$('#track').innerHTML=rps.map((r,i)=>`<article class="rp"><figure><img src="img/${r[6]}.jpg" alt="Gambar origami pembuka Rancangan Pengajaran ${r[0]}"><span class="n">${r[0]}</span></figure><div class="c"><span class="t">Rancangan Pengajaran ${r[0]} · ${r[1]}</span><h3>${r[2]}</h3><dl><dt>Standard Kandungan</dt><dd>${r[3]}</dd><dt>Standard Pembelajaran</dt><dd>${r[4]}</dd><dt>Masa</dt><dd>60 minit, dengan penyesuaian 90 minit</dd></dl><p class="gh">Dalam rancangan ini</p><ul class="gt">${rpIn[i].map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
 
 /* pages + lightbox */
 const pg=[['h11-11','Bab 2: Prinsip Rosenshine'],['h18-18','Bab 3: Aliran pengajaran'],['h42-42','RP 1: Set Induksi'],['h53-53','RP 2: Contoh jalan kerja'],['h54-54','RP 2: Contoh kesilapan'],['h87-87','Lampiran C: Kad rujukan pantas']];
