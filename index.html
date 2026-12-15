@@ -152,11 +152,15 @@ h1 .l>span{display:inline-block}
 .rp h3{font-size:clamp(28px,3vw,40px);color:var(--navy);margin:10px 0 16px;font-weight:850}
 .rp dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 14px;margin:0 0 20px;font:500 15px/1.45 var(--d)}
 .rp dt{color:var(--mute)}.rp dd{margin:0;color:var(--ink)}
+.rp .gh{margin:0 0 8px;font:700 13px var(--d);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.rp .gt{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;font:600 16px/1.4 var(--d);color:var(--navy)}
+.rp .gt li{position:relative;padding-left:28px}
+.rp .gt li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;line-height:20px;text-align:center}
 .rp .ex{margin-top:auto;background:#fff;border-radius:16px;padding:16px 18px;font:500 15px var(--d);color:var(--mute)}
 .rp .ex .m{font-size:20px;display:block;margin-top:4px;color:var(--navy)}
 @media(min-width:901px){.rp{min-height:0;height:min(540px,calc(100vh - 110px))}.rp .c{overflow:hidden}}
-@media(min-width:901px) and (max-height:760px){.rp h3{font-size:clamp(22px,4.6vh,36px);margin:6px 0 10px}.rp dl{font-size:14px;gap:4px 12px;margin-bottom:12px}.rp .c{padding:clamp(20px,3.4vh,34px) clamp(24px,3vw,40px)}.rp .ex{padding:10px 14px;font-size:14px}.rp .ex .m{font-size:17px}}
-@media(min-width:901px) and (max-height:600px){.rp .ex{display:none}.rp .n{width:46px;height:46px;font-size:22px}}
+@media(min-width:901px) and (max-height:760px){.rp h3{font-size:clamp(22px,4.6vh,36px);margin:6px 0 10px}.rp dl{font-size:14px;gap:4px 12px;margin-bottom:12px}.rp .c{padding:clamp(20px,3.4vh,34px) clamp(24px,3vw,40px)}.rp .gh{margin-bottom:4px}.rp .gt{gap:4px;font-size:14px;margin-bottom:12px}.rp .ex{padding:10px 14px;font-size:14px}.rp .ex .m{font-size:17px}}
+@media(min-width:901px) and (max-height:600px){.rp .ex,.rp .gh{display:none}.rp .n{width:46px;height:46px;font-size:22px}}
 @media(max-width:900px){.track{flex-direction:column}.rp{width:100%;grid-template-columns:1fr;min-height:0}.rp figure{aspect-ratio:4/3}}
 
 /* contents */
@@ -585,7 +589,7 @@ const rps=[
  ['2','Tingkatan 4','Hukum Logaritma','4.3 Hukum Logaritma','4.3.3','Diberi log<sub>2</sub> 3 = p dan log<sub>2</sub> 5 = q, ungkapkan log<sub>2</sub> 45 dalam sebutan p dan q.','bab-7'],
  ['3','Tingkatan 5','Petua Rantai','2.2 Pembezaan Peringkat Pertama','2.2.3','Bezakan y = (3x + 2)<sup>5</sup> terhadap x, bermula dengan mengenal pasti fungsi dalam dan fungsi luar.','bab-8'],
  ['4','Tingkatan 5','Persamaan Trigonometri','6.6 Aplikasi Fungsi Trigonometri','6.6.1','Selesaikan persamaan trigonometri dengan sudut rujukan, sukuan dan identiti.','bab-9']];
-$('#track').innerHTML=rps.map(r=>`<article class="rp"><figure><img src="img/${r[6]}.jpg" alt="Gambar origami pembuka Rancangan Pengajaran ${r[0]}"><span class="n">${r[0]}</span></figure><div class="c"><span class="t">Rancangan Pengajaran ${r[0]} · ${r[1]}</span><h3>${r[2]}</h3><dl><dt>Standard Kandungan</dt><dd>${r[3]}</dd><dt>Standard Pembelajaran</dt><dd>${r[4]}</dd><dt>Masa</dt><dd>60 minit, dengan penyesuaian 90 minit</dd></dl><div class="ex">Contoh daripada pelajaran<span class="m">${r[5]}</span></div></div></article>`).join('');
+$('#track').innerHTML=rps.map(r=>`<article class="rp"><figure><img src="img/${r[6]}.jpg" alt="Gambar origami pembuka Rancangan Pengajaran ${r[0]}"><span class="n">${r[0]}</span></figure><div class="c"><span class="t">Rancangan Pengajaran ${r[0]} · ${r[1]}</span><h3>${r[2]}</h3><dl><dt>Standard Kandungan</dt><dd>${r[3]}</dd><dt>Standard Pembelajaran</dt><dd>${r[4]}</dd><dt>Masa</dt><dd>60 minit, dengan penyesuaian 90 minit</dd></dl><p class="gh">Dalam rancangan ini</p><ul class="gt"><li>Skrip fikir lantang untuk fasa I Do</li><li>Kesilapan lazim murid dan cara membetulkannya</li><li>Latihan tiga tahap beserta jawapan</li></ul><div class="ex">Contoh daripada pelajaran<span class="m">${r[5]}</span></div></div></article>`).join('');
 
 /* pages + lightbox */
 const pg=[['h11-11','Bab 2: Prinsip Rosenshine'],['h18-18','Bab 3: Aliran pengajaran'],['h42-42','RP 1: Set Induksi'],['h53-53','RP 2: Contoh jalan kerja'],['h54-54','RP 2: Contoh kesilapan'],['h87-87','Lampiran C: Kad rujukan pantas']];
