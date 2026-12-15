@@ -191,9 +191,9 @@ h1 .l>span{display:inline-block}
 dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%}
 dialog::backdrop{background:#0B1030ee}
 .lb{position:fixed;inset:0;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:10px;padding:20px}
-.lb figure{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:12px}
-.lb img{max-height:100%;width:auto;max-width:100%;border-radius:4px;object-fit:contain}
-.lb figcaption{font:600 15px var(--d);color:#C9CEE6}
+.lb figure{margin:0;height:100%;overflow-y:auto;overscroll-behavior:contain;text-align:center;scrollbar-color:#ffffff55 transparent}
+.lb img{display:block;width:min(100%,900px);height:auto;margin:0 auto;border-radius:4px}
+.lb figcaption{font:600 15px var(--d);color:#C9CEE6;padding:12px 0 4px}
 .lb button{width:56px;height:56px;border-radius:50%;border:2px solid #ffffff44;background:none;color:#fff;font:700 22px var(--d);cursor:pointer}
 .lb button:hover{background:var(--red);border-color:var(--red)}
 .lb .x{position:fixed;top:16px;right:16px}
@@ -237,7 +237,7 @@ dialog::backdrop{background:#0B1030ee}
 .bank{margin-top:26px;border:1px dashed #ffffff55;border-radius:14px;padding:16px 18px;font:500 15px/1.6 var(--d);color:#DDE1F2}
 .bank b{color:#fff}
 .qrb{display:block;width:180px;padding:0;border:0;background:none;cursor:zoom-in;font:600 12px var(--d);color:#C9CEE6;text-align:center}.qrb span{display:block;margin-top:6px}.qrb:hover img{transform:scale(1.03)}.qrb img{transition:transform .2s}
-.qrd{border:0;border-radius:20px;padding:18px;background:#fff;width:auto;height:auto;max-width:92vw;max-height:92vh;margin:auto;text-align:center;overflow:auto}.qrd::backdrop{background:#0a0f26cc}.qrd img{display:block;width:min(320px,76vw);height:auto;margin:0 auto 14px;border-radius:12px}.qrd button{min-height:44px;padding:0 22px;border-radius:99px;border:0;background:var(--navy);color:#fff;font:700 15px var(--d);cursor:pointer}
+.qrd{border:0;padding:0;background:none;width:fit-content;height:fit-content;max-width:92vw;max-height:92vh;margin:auto;overflow:visible}.qrd::backdrop{background:#0a0f26cc}.qrd img{display:block;width:min(340px,80vw);max-height:86vh;height:auto;object-fit:contain;border-radius:16px;box-shadow:0 30px 60px -20px #000a}.qrd .x{position:fixed;top:16px;right:16px;width:56px;height:56px;border-radius:50%;border:2px solid #ffffff66;background:none;color:#fff;font:700 22px var(--d);cursor:pointer}.qrd .x:hover{background:var(--red);border-color:var(--red)}
 .blank{background:#FFE58A;color:#3A2E00;padding:0 5px;border-radius:3px}
 form{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,36px);box-shadow:0 40px 80px -40px #000}
 form h3{color:var(--navy);font-size:26px;margin-bottom:4px}
@@ -554,7 +554,7 @@ footer b{color:#fff}
   </div>
 </footer>
 
-<dialog class="qrd" id="qrd" aria-label="Kod QR DuitNow"><img src="img/qr-duitnow.png" alt="Kod QR DuitNow untuk bayaran kepada Zefry Hanif Bin Burham@Borhan"><button type="button" id="qrx">Tutup</button></dialog>
+<dialog class="qrd" id="qrd" aria-label="Kod QR DuitNow"><img src="img/qr-duitnow.png" alt="Kod QR DuitNow untuk bayaran kepada Zefry Hanif Bin Burham@Borhan"><button type="button" class="x" id="qrx" aria-label="Tutup">✕</button></dialog>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script>
@@ -595,7 +595,7 @@ $('#track').innerHTML=rps.map(r=>`<article class="rp"><figure><img src="img/${r[
 const pg=[['h11-11','Bab 2: Prinsip Rosenshine'],['h18-18','Bab 3: Aliran pengajaran'],['h42-42','RP 1: Set Induksi'],['h53-53','RP 2: Contoh jalan kerja'],['h54-54','RP 2: Contoh kesilapan'],['h87-87','Lampiran C: Kad rujukan pantas']];
 $('#pages').innerHTML=pg.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Besarkan halaman: ${p[1]}"><img src="img/${p[0]}.jpg" alt="" loading="lazy"><span>${p[1]}</span></button>`).join('');
 const lb=$('#lb');let li=0;
-const show=i=>{li=(i+pg.length)%pg.length;$('#lbi').src=`img/${pg[li][0]}.jpg`;$('#lbi').alt=pg[li][1];$('#lbc').textContent=`${pg[li][1]} (${li+1}/${pg.length})`};
+const show=i=>{li=(i+pg.length)%pg.length;$('#lbi').src=`img/${pg[li][0]}.jpg`;$('#lbi').alt=pg[li][1];$('#lbc').textContent=`${pg[li][1]} (${li+1}/${pg.length})`;$('#lb figure').scrollTop=0};
 $('#pages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lb.showModal()});
 $('#lbp').onclick=()=>show(li-1);$('#lbn').onclick=()=>show(li+1);$('#lbx').onclick=()=>lb.close();
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
